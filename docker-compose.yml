@@ -1,0 +1,23 @@
+services:
+  jenkins:
+    build: .                     # builds the Dockerfile above
+    container_name: jenkins
+    user: root                   # lets Jenkins use Docker
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home                # keeps Jenkins data
+      - /var/run/docker.sock:/var/run/docker.sock     # lets Jenkins run docker commands
+
+  sonarqube:
+    image: sonarqube:community
+    container_name: sonarqube
+    ports:
+      - "9000:9000"
+    volumes:
+      - sonar_data:/opt/sonarqube/data
+
+volumes:
+  jenkins_home:
+  sonar_data:
